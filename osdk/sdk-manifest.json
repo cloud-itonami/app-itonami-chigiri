@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-chigiri-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiChigiri",
+  "ontologySha256": "210dc7b174d8b8a5bf53a39c754fa21c08ed481ab6bbc57cb86688d4c01bcfbd",
+  "ontologyMetadataSha256": "d9be85ab7f280acfd01f8db1d0bf81fb69b5130e256216808de34fcd181a9845",
+  "sdkTreeSha256": "3b394fbb5411e7b194b82ad2a9cd71a8e2312d3b52460fe502afb4806bb5c73b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "34fa6b5291a4e72a12b532790e0b468b129b91113b80c2ab4505a8fc39898fd8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "582bde01eba541f23cbcb7e1023c305b0091ff10f2b06688e48795dfd93169d7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1939b39293c879962fccdff6f2ba438d21a95740fdd331513b30998053bba908"
+    },
+    {
+      "path": "sdk/ontology/actions/closeLegalAidMatter.ts",
+      "sha256": "1c3244ad87ced45533b470d8e410fb7d519ffd7e76b0ca08167f607e11484b4d"
+    },
+    {
+      "path": "sdk/ontology/actions/openDisputeMediation.ts",
+      "sha256": "40eab977678c17803969e6d5a79b7b0432c968a438dd64667d9c308d38897b20"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileTaxReceipt.ts",
+      "sha256": "8a7e6167cfe11d630fb6a2b95d5dd27e69eb28ce8a8fb2a42ff6811ccf1a19f8"
+    },
+    {
+      "path": "sdk/ontology/actions/validateCovenantAttestation.ts",
+      "sha256": "40601e45e89a0c058a92c3119d1a7839b7d18da685605f5c03f2f29d74ea24e5"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyStewardLabor.ts",
+      "sha256": "f06582c4e9c5652e5ba7bb19a9d1b41fa78da55e74a0861e404478b75b0fe085"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0fd28269f9e9f497021e91c02ff19594d9d936440b8ababc5d06f5b39c8e498b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "49bd454a2aa8c410d66e007d1f8d22930399879fe3b549bd5b3e89e660065958"
+    },
+    {
+      "path": "sdk/ontology/objects/CovenantAttestation.ts",
+      "sha256": "43bd99c37c4823209653a691e46338d6a40f4a7420d799db8c04a656a092095c"
+    },
+    {
+      "path": "sdk/ontology/objects/DisputeMediation.ts",
+      "sha256": "ad896ac4bdada71d6b35c6dab6e1706b9039ba81e3c547eed81edb2c7a1037cd"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionPolicy.ts",
+      "sha256": "eece3c24b6e7328a1724d0286664d9eac73aee408637505a33112280f8bca04d"
+    },
+    {
+      "path": "sdk/ontology/objects/LegalAidMatter.ts",
+      "sha256": "aaffddf99d0a093c32475ed7b5ee22a6476a33ad78895cf44c1bdd3f095cb88b"
+    },
+    {
+      "path": "sdk/ontology/objects/StewardLaborAttestation.ts",
+      "sha256": "6bd3e9c55c53c23ede4fd8bb22b6df2b313691e463120e1b6e0e4b58bdf467bd"
+    },
+    {
+      "path": "sdk/ontology/objects/TaxReceipt.ts",
+      "sha256": "cdf153f9e67e88018b0554f0250359bc8446e0f39880041c24af13d656fa6a7a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
