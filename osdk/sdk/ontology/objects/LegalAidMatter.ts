@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CovenantAttestation } from './CovenantAttestation.js';
-import type { TaxReceipt } from './TaxReceipt.js';
+import type { JurisdictionPolicy } from './JurisdictionPolicy.js';
+import type { StewardLaborAttestation } from './StewardLaborAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,40 @@ import type {
 
 export namespace LegalAidMatter {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'closedFlag'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isClosed'
-    | 'matterDescription'
+    | 'matterType'
+    | 'ontologyVerificationState'
     | 'openedAt'
+    | 'priorityLevel'
     | 'referralRoute'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'urgencyLevel'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceAttestation: $SingleLinkAccessor<CovenantAttestation>;
-    readonly sourceMatter: $SingleLinkAccessor<TaxReceipt>;
+    readonly jurisdictionPolicies: $SingleLinkAccessor<JurisdictionPolicy>;
+    readonly stewardLaborAttestations: $SingleLinkAccessor<StewardLaborAttestation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedFlag'
+     */
+    readonly closedFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +85,15 @@ export namespace LegalAidMatter {
     /**
      *   property status: active
      *
-     *   display name: 'IsClosed'
+     *   display name: 'MatterType'
      */
-    readonly isClosed: $PropType['boolean'] | undefined;
+    readonly matterType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatterDescription'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matterDescription: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,21 +103,27 @@ export namespace LegalAidMatter {
     /**
      *   property status: active
      *
+     *   display name: 'PriorityLevel'
+     */
+    readonly priorityLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReferralRoute'
      */
     readonly referralRoute: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UpdatedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UrgencyLevel'
+     *   display name: 'UpdatedAt'
      */
-    readonly urgencyLevel: $PropType['integer'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface LegalAidMatter extends $ObjectTypeDefinition {
     strictProps: LegalAidMatter.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LegalAidMatter';
-    description: 'A referral record for a legal aid matter routed through the substrate to a licensed human practitioner.';
+    description: 'Record of a legal aid matter referred through the Chigiri substrate for human actor review.';
     displayName: 'Legal Aid Matter';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,31 @@ export interface LegalAidMatter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceAttestation: $ObjectMetadata.Link<CovenantAttestation, false>;
-      sourceMatter: $ObjectMetadata.Link<TaxReceipt, false>;
+      jurisdictionPolicies: $ObjectMetadata.Link<JurisdictionPolicy, false>;
+      stewardLaborAttestations: $ObjectMetadata.Link<StewardLaborAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedFlag'
+       */
+      closedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +227,15 @@ export interface LegalAidMatter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsClosed'
+       *   display name: 'MatterType'
        */
-      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      matterType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatterDescription'
+       *   display name: 'OntologyVerificationState'
        */
-      matterDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,21 +245,27 @@ export interface LegalAidMatter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'PriorityLevel'
+       */
+      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReferralRoute'
        */
       referralRoute: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UpdatedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
+       *   display name: 'UpdatedAt'
        */
-      urgencyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

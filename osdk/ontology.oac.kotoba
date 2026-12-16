@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-chigiri")
   (:iri-base "https://itonami.cloud/ns/chigiri-religious-corp-procedure#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :chigiri-religious-corp-procedure/CovenantAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:chigiri-religious-corp-procedure/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :chigiri-religious-corp-procedure/entityId)
-    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/covenantClause :chigiri-religious-corp-procedure/adherentId :chigiri-religious-corp-procedure/signedAt :chigiri-religious-corp-procedure/isValid :chigiri-religious-corp-procedure/attestationVersion])
-    (:invariant "A CovenantAttestation must have isValid=true before it can be referenced by any downstream procedure; isValid must never be set to true with")
-    (:meaning "governed-attestation"))
+    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/didSubject :chigiri-religious-corp-procedure/covenantScope :chigiri-religious-corp-procedure/attestedAt])
+    (:invariant "egressPermitted == true implies validationDigest is non-empty and matches SHA-256 format")
+    (:meaning "Enforces that a covenant attestation cannot be marked egressPermitted without a valid validationDigest."))
 
   (class :chigiri-religious-corp-procedure/DisputeMediation
     (:extends [:kotoba/Resource])
-    (:implements [:chigiri-religious-corp-procedure/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :chigiri-religious-corp-procedure/entityId)
-    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/disputeType :chigiri-religious-corp-procedure/openedAt :chigiri-religious-corp-procedure/resolvedAt :chigiri-religious-corp-procedure/resolutionScore :chigiri-religious-corp-procedure/mediatorId])
-    (:invariant "A DisputeMediation record must have a non-null mediatorId before openedAt is set; resolutionScore must be in [0.0, 1.0] when resolvedAt is n")
-    (:meaning "cooperative-resolution"))
+    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/disputeOrigin :chigiri-religious-corp-procedure/councilLevel :chigiri-religious-corp-procedure/mediationStatus :chigiri-religious-corp-procedure/openedAt :chigiri-religious-corp-procedure/resolutionRequired])
+    (:invariant "mediationStatus in ['escalated', 'resolved'] implies councilLevel >= 6")
+    (:meaning "Ensures dispute mediation cannot proceed beyond Council Lv6 without proper councilLevel assignment."))
 
   (class :chigiri-religious-corp-procedure/JurisdictionPolicy
     (:extends [:kotoba/Resource])
-    (:implements [:chigiri-religious-corp-procedure/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :chigiri-religious-corp-procedure/entityId)
-    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/jurisdictionCode :chigiri-religious-corp-procedure/matterScope :chigiri-religious-corp-procedure/effectiveFrom :chigiri-religious-corp-procedure/effectiveTo :chigiri-religious-corp-procedure/isActive])
-    (:invariant "A JurisdictionPolicy must have isActive=true before any CovenantAttestation or DisputeMediation can reference it as applicablePolicy; effect")
-    (:meaning "authority-boundary"))
+    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/jurisdictionScope :chigiri-religious-corp-procedure/routingRule :chigiri-religious-corp-procedure/policyVersion :chigiri-religious-corp-procedure/effectiveFrom :chigiri-religious-corp-procedure/activeFlag])
+    (:invariant "activeFlag == true implies no other JurisdictionPolicy with same jurisdictionScope has activeFlag == true")
+    (:meaning "Guarantees that only one active policy version exists per jurisdictionScope at any point in time."))
 
   (class :chigiri-religious-corp-procedure/LegalAidMatter
     (:extends [:kotoba/Resource])
-    (:implements [:chigiri-religious-corp-procedure/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :chigiri-religious-corp-procedure/entityId)
-    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/matterDescription :chigiri-religious-corp-procedure/referralRoute :chigiri-religious-corp-procedure/urgencyLevel :chigiri-religious-corp-procedure/openedAt :chigiri-religious-corp-procedure/isClosed])
-    (:invariant "A LegalAidMatter must have a non-null referralRoute before isClosed can be set to true; urgencyLevel must be an integer in [0, 3].")
-    (:meaning "referral-routing"))
+    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/matterType :chigiri-religious-corp-procedure/referralRoute :chigiri-religious-corp-procedure/priorityLevel :chigiri-religious-corp-procedure/openedAt :chigiri-religious-corp-procedure/closedFlag])
+    (:invariant "compliantFlag == true implies verificationDigest is non-empty")
+    (:meaning "Prevents a steward labor attestation from being marked compliant without verification digest validation."))
 
   (class :chigiri-religious-corp-procedure/StewardLaborAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:chigiri-religious-corp-procedure/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :chigiri-religious-corp-procedure/entityId)
-    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/stewardId :chigiri-religious-corp-procedure/laborHours :chigiri-religious-corp-procedure/attestedAt :chigiri-religious-corp-procedure/activityCategory :chigiri-religious-corp-procedure/isVerified])
-    (:invariant "A StewardLaborAttestation must have laborHours > 0.0 before isVerified can be set to true; activityCategory must be a non-empty string.")
-    (:meaning "governance-contribution"))
+    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/stewardId :chigiri-religious-corp-procedure/laborScope :chigiri-religious-corp-procedure/verificationDigest :chigiri-religious-corp-procedure/attestedAt :chigiri-religious-corp-procedure/compliantFlag])
+    (:invariant "reconciledFlag == true implies receiptAmount > 0 and fiscalYear > 0")
+    (:meaning "Ensures tax receipts cannot be reconciled without a valid fiscal year and positive amount."))
 
   (class :chigiri-religious-corp-procedure/TaxReceipt
     (:extends [:kotoba/Resource])
-    (:implements [:chigiri-religious-corp-procedure/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :chigiri-religious-corp-procedure/entityId)
-    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/receiptNumber :chigiri-religious-corp-procedure/amount :chigiri-religious-corp-procedure/issuedAt :chigiri-religious-corp-procedure/taxCategory :chigiri-religious-corp-procedure/isReconciled])
-    (:invariant "A TaxReceipt must have amount > 0.0 and a non-null receiptNumber before isReconciled can be set to true.")
-    (:meaning "compliance-record"))
+    (:required [:chigiri-religious-corp-procedure/entityId :chigiri-religious-corp-procedure/receiptAmount :chigiri-religious-corp-procedure/fiscalYear :chigiri-religious-corp-procedure/reconciledFlag :chigiri-religious-corp-procedure/issuedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Tax receipt record for financial transactions within the religious-corporation procedure substrate."))
 
-  (relation :chigiri-religious-corp-procedure/covenantAttestationForAdherent
+  (relation :chigiri-religious-corp-procedure/covenantAttestsToDispute
     (:from :chigiri-religious-corp-procedure/CovenantAttestation)
-    (:to :chigiri-religious-corp-procedure/LegalAidMatter)
-    (:foreign-key :chigiri-religious-corp-procedure/entityId))
-
-  (relation :chigiri-religious-corp-procedure/disputeMediationUnderPolicy
-    (:from :chigiri-religious-corp-procedure/DisputeMediation)
-    (:to :chigiri-religious-corp-procedure/JurisdictionPolicy)
-    (:foreign-key :chigiri-religious-corp-procedure/entityId))
-
-  (relation :chigiri-religious-corp-procedure/stewardLaborSupportsMediation
-    (:from :chigiri-religious-corp-procedure/StewardLaborAttestation)
     (:to :chigiri-religious-corp-procedure/DisputeMediation)
     (:foreign-key :chigiri-religious-corp-procedure/entityId))
 
-  (relation :chigiri-religious-corp-procedure/taxReceiptForLegalAid
-    (:from :chigiri-religious-corp-procedure/TaxReceipt)
+  (relation :chigiri-religious-corp-procedure/jurisdictionGovernsLegalAid
+    (:from :chigiri-religious-corp-procedure/JurisdictionPolicy)
     (:to :chigiri-religious-corp-procedure/LegalAidMatter)
     (:foreign-key :chigiri-religious-corp-procedure/entityId))
 
-  (relation :chigiri-religious-corp-procedure/jurisdictionPolicyGovernsAttestation
+  (relation :chigiri-religious-corp-procedure/stewardAttestsForLegalAid
+    (:from :chigiri-religious-corp-procedure/StewardLaborAttestation)
+    (:to :chigiri-religious-corp-procedure/LegalAidMatter)
+    (:foreign-key :chigiri-religious-corp-procedure/entityId))
+
+  (relation :chigiri-religious-corp-procedure/taxReceiptLinkedToDispute
+    (:from :chigiri-religious-corp-procedure/TaxReceipt)
+    (:to :chigiri-religious-corp-procedure/DisputeMediation)
+    (:foreign-key :chigiri-religious-corp-procedure/entityId))
+
+  (relation :chigiri-religious-corp-procedure/jurisdictionPolicyCoversCovenant
     (:from :chigiri-religious-corp-procedure/JurisdictionPolicy)
     (:to :chigiri-religious-corp-procedure/CovenantAttestation)
     (:foreign-key :chigiri-religious-corp-procedure/entityId))
+
+  (cross-relation :chigiri-religious-corp-procedure/chigiriReligiousCorpProcedureToRepositoryAnchor
+    (:from :chigiri-religious-corp-procedure/CovenantAttestation)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :chigiri-religious-corp-procedure/repositoryAnchorId))
+
+  (cross-relation :chigiri-religious-corp-procedure/chigiriReligiousCorpProcedureToCanonicalParent
+    (:from :chigiri-religious-corp-procedure/CovenantAttestation)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :chigiri-religious-corp-procedure/canonicalTargetId))
 
   (action :chigiri-religious-corp-procedure/validate-covenant-attestation
     (:target :chigiri-religious-corp-procedure/CovenantAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs validation gates on a covenant attestation to confirm it satisfies Charter Rider §2 requirements and sets isValid accordingly."))
+    (:meaning "Validates a covenant attestation record against the validation digest and egress policy constraints."))
 
   (action :chigiri-religious-corp-procedure/open-dispute-mediation
     (:target :chigiri-religious-corp-procedure/DisputeMediation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new dispute mediation record, assigns a mediator, and sets openedAt to the current timestamp."))
-
-  (action :chigiri-religious-corp-procedure/close-legal-aid-matter
-    (:target :chigiri-religious-corp-procedure/LegalAidMatter)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a legal aid matter as closed after the referral has been fulfilled or withdrawn."))
-
-  (action :chigiri-religious-corp-procedure/verify-steward-labor
-    (:target :chigiri-religious-corp-procedure/StewardLaborAttestation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Performs independent verification of a steward labor attestation and updates isVerified status."))
+    (:meaning "Opens a new dispute mediation case and assigns the required Council voting level."))
 
   (action :chigiri-religious-corp-procedure/reconcile-tax-receipt
     (:target :chigiri-religious-corp-procedure/TaxReceipt)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Reconciles a tax receipt against the corporation ledger and updates isReconciled status."))
+    (:meaning "Reconciles a tax receipt against fiscal records and updates the reconciled flag."))
+
+  (action :chigiri-religious-corp-procedure/verify-steward-labor
+    (:target :chigiri-religious-corp-procedure/StewardLaborAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies a steward labor attestation against the verification digest and compliance requirements."))
+
+  (action :chigiri-religious-corp-procedure/close-legal-aid-matter
+    (:target :chigiri-religious-corp-procedure/LegalAidMatter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Closes a legal aid matter after referral completion and updates the closed flag."))
 
 )

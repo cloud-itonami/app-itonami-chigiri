@@ -2,7 +2,7 @@
   "actionTypes": {
     "close-legal-aid-matter": {
       "apiName": "close-legal-aid-matter",
-      "description": "Marks a legal aid matter as closed after the referral has been fulfilled or withdrawn.",
+      "description": "Closes a legal aid matter after referral completion and updates the closed flag.",
       "displayName": "Close Legal Aid Matter",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ClosedFlag",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,22 +118,22 @@
             }
           }
         },
-        "isClosed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsClosed",
-          "required": false,
-          "typeClasses": []
-        },
-        "matterDescription": {
+        "matterType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MatterDescription",
+          "displayName": "MatterType",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "openedAt": {
@@ -127,6 +145,15 @@
           "required": false,
           "typeClasses": []
         },
+        "priorityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PriorityLevel",
+          "required": true,
+          "typeClasses": []
+        },
         "referralRoute": {
           "dataType": {
             "type": "string"
@@ -136,6 +163,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -143,15 +179,6 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "urgencyLevel": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "UrgencyLevel",
-          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -169,7 +196,7 @@
     },
     "open-dispute-mediation": {
       "apiName": "open-dispute-mediation",
-      "description": "Creates a new dispute mediation record, assigns a mediator, and sets openedAt to the current timestamp.",
+      "description": "Opens a new dispute mediation case and assigns the required Council voting level.",
       "displayName": "Open Dispute Mediation",
       "operations": [
         {
@@ -178,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "councilLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CouncilLevel",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,12 +232,12 @@
           "required": true,
           "typeClasses": []
         },
-        "disputeType": {
+        "disputeOrigin": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DisputeType",
+          "displayName": "DisputeOrigin",
           "required": true,
           "typeClasses": []
         },
@@ -276,12 +321,21 @@
             }
           }
         },
-        "mediatorId": {
+        "mediationStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MediatorId",
+          "displayName": "MediationStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -291,25 +345,25 @@
           },
           "description": "",
           "displayName": "OpenedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "resolutionScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ResolutionScore",
           "required": false,
           "typeClasses": []
         },
-        "resolvedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ResolvedAt",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ResolutionRequired",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "reconcile-tax-receipt": {
       "apiName": "reconcile-tax-receipt",
-      "description": "Reconciles a tax receipt against the corporation ledger and updates isReconciled status.",
+      "description": "Reconciles a tax receipt against fiscal records and updates the reconciled flag.",
       "displayName": "Reconcile Tax Receipt",
       "operations": [
         {
@@ -345,13 +399,13 @@
         }
       ],
       "parameters": {
-        "amount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Amount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -408,6 +462,15 @@
             }
           }
         },
+        "fiscalYear": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FiscalYear",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -443,39 +506,48 @@
             }
           }
         },
-        "isReconciled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReconciled",
-          "required": false,
-          "typeClasses": []
-        },
         "issuedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "IssuedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "receiptNumber": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReceiptNumber",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "receiptAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReceiptAmount",
           "required": true,
           "typeClasses": []
         },
-        "taxCategory": {
+        "reconciledFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ReconciledFlag",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TaxCategory",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +575,7 @@
     },
     "validate-covenant-attestation": {
       "apiName": "validate-covenant-attestation",
-      "description": "Runs validation gates on a covenant attestation to confirm it satisfies Charter Rider §2 requirements and sets isValid accordingly.",
+      "description": "Validates a covenant attestation record against the validation digest and egress policy constraints.",
       "displayName": "Validate Covenant Attestation",
       "operations": [
         {
@@ -512,30 +584,30 @@
         }
       ],
       "parameters": {
-        "adherentId": {
+        "attestedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AdherentId",
+          "displayName": "AttestedAt",
           "required": true,
           "typeClasses": []
         },
-        "attestationVersion": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "AttestationVersion",
-          "required": false,
-          "typeClasses": []
-        },
-        "covenantClause": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CovenantClause",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "covenantScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CovenantScope",
           "required": true,
           "typeClasses": []
         },
@@ -545,6 +617,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "didSubject": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidSubject",
           "required": true,
           "typeClasses": []
         },
@@ -628,22 +709,22 @@
             }
           }
         },
-        "isValid": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsValid",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "signedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SignedAt",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,8 +751,8 @@
     },
     "verify-steward-labor": {
       "apiName": "verify-steward-labor",
-      "description": "Performs independent verification of a steward labor attestation and updates isVerified status.",
-      "displayName": "Verify Steward Labor Attestation",
+      "description": "Verifies a steward labor attestation against the verification digest and compliance requirements.",
+      "displayName": "Verify Steward Labor",
       "operations": [
         {
           "objectTypeApiName": "StewardLaborAttestation",
@@ -679,22 +760,31 @@
         }
       ],
       "parameters": {
-        "activityCategory": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActivityCategory",
-          "required": false,
-          "typeClasses": []
-        },
         "attestedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "AttestedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compliantFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CompliantFlag",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -786,22 +876,31 @@
             }
           }
         },
-        "isVerified": {
+        "laborScope": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "LaborScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "laborHours": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LaborHours",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "stewardId": {
@@ -830,6 +929,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verificationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationDigest",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-steward-labor",
@@ -838,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-chigiri under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CovenantAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,20 +1057,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "relatedMatters",
+          "apiName": "disputeMediations",
           "cardinality": "MANY",
-          "displayName": "relatedMatters",
-          "linkTypeRid": "ri.CovenantAttestation.covenant-attestation-for-adherent.LegalAidMatter",
-          "objectTypeApiName": "LegalAidMatter",
+          "displayName": "disputeMediations",
+          "linkTypeRid": "ri.CovenantAttestation.covenant-attests-to-dispute.DisputeMediation",
+          "objectTypeApiName": "DisputeMediation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "applicablePolicy",
+          "apiName": "jurisdictionPolicies",
           "cardinality": "ONE",
-          "displayName": "applicablePolicy",
+          "displayName": "jurisdictionPolicies",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JurisdictionPolicy.jurisdiction-policy-governs-attestation.CovenantAttestation",
+          "linkTypeRid": "ri.JurisdictionPolicy.jurisdiction-policy-covers-covenant.CovenantAttestation",
           "objectTypeApiName": "JurisdictionPolicy",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.chigiri-religious-corp-procedure-to-repository-anchor.CovenantAttestation",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.chigiri-religious-corp-procedure-to-canonical-parent.CovenantAttestation",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -978,7 +1096,7 @@
         "aliases": [],
         "apiName": "CovenantAttestation",
         "datasources": [],
-        "description": "A signed attestation record binding an adherent to the Charter Rider obligations under a specific covenant clause.",
+        "description": "On-chain attestation record binding a procedural act to the Chigiri covenant framework.",
         "displayName": "Covenant Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -988,36 +1106,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "adherentId": {
+          "attestedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "AdherentId",
-            "rid": "ri.CovenantAttestation.adherentId",
+            "displayName": "AttestedAt",
+            "rid": "ri.CovenantAttestation.attestedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestationVersion": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "AttestationVersion",
-            "rid": "ri.CovenantAttestation.attestationVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CovenantAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "covenantClause": {
+          "covenantScope": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CovenantClause",
-            "rid": "ri.CovenantAttestation.covenantClause",
+            "displayName": "CovenantScope",
+            "rid": "ri.CovenantAttestation.covenantScope",
             "status": {
               "type": "active"
             },
@@ -1030,6 +1148,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CovenantAttestation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "didSubject": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DidSubject",
+            "rid": "ri.CovenantAttestation.didSubject",
             "status": {
               "type": "active"
             },
@@ -1084,24 +1214,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsValid",
-            "rid": "ri.CovenantAttestation.isValid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CovenantAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SignedAt",
-            "rid": "ri.CovenantAttestation.signedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CovenantAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1142,7 +1272,7 @@
     "DisputeMediation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,20 +1281,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedMediations",
-          "cardinality": "MANY",
-          "displayName": "governedMediations",
-          "linkTypeRid": "ri.DisputeMediation.dispute-mediation-under-policy.JurisdictionPolicy",
-          "objectTypeApiName": "JurisdictionPolicy",
+          "apiName": "covenantAttestations",
+          "cardinality": "ONE",
+          "displayName": "covenantAttestations",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CovenantAttestation.covenant-attests-to-dispute.DisputeMediation",
+          "objectTypeApiName": "CovenantAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "contributingAttestation",
+          "apiName": "taxReceipts",
           "cardinality": "ONE",
-          "displayName": "contributingAttestation",
+          "displayName": "taxReceipts",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StewardLaborAttestation.steward-labor-supports-mediation.DisputeMediation",
-          "objectTypeApiName": "StewardLaborAttestation",
+          "linkTypeRid": "ri.TaxReceipt.tax-receipt-linked-to-dispute.DisputeMediation",
+          "objectTypeApiName": "TaxReceipt",
           "status": "ACTIVE"
         }
       ],
@@ -1172,8 +1303,8 @@
         "aliases": [],
         "apiName": "DisputeMediation",
         "datasources": [],
-        "description": "A cooperative mediation record for resolving internal disputes between adherents or between adherent and the corporation.",
-        "displayName": "Dispute Mediation Record",
+        "description": "Procedural record tracking a dispute mediation case through Council gates.",
+        "displayName": "Dispute Mediation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1182,6 +1313,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DisputeMediation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "councilLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CouncilLevel",
+            "rid": "ri.DisputeMediation.councilLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1194,12 +1349,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disputeType": {
+          "disputeOrigin": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DisputeType",
-            "rid": "ri.DisputeMediation.disputeType",
+            "displayName": "DisputeOrigin",
+            "rid": "ri.DisputeMediation.disputeOrigin",
             "status": {
               "type": "active"
             },
@@ -1254,12 +1409,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mediatorId": {
+          "mediationStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MediatorId",
-            "rid": "ri.DisputeMediation.mediatorId",
+            "displayName": "MediationStatus",
+            "rid": "ri.DisputeMediation.mediationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DisputeMediation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1278,24 +1445,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolutionScore": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ResolutionScore",
-            "rid": "ri.DisputeMediation.resolutionScore",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DisputeMediation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolvedAt": {
+          "resolutionRequired": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "ResolvedAt",
-            "rid": "ri.DisputeMediation.resolvedAt",
+            "displayName": "ResolutionRequired",
+            "rid": "ri.DisputeMediation.resolutionRequired",
             "status": {
               "type": "active"
             },
@@ -1336,7 +1503,7 @@
     "JurisdictionPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1345,19 +1512,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "applicablePolicy",
-          "cardinality": "ONE",
-          "displayName": "applicablePolicy",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DisputeMediation.dispute-mediation-under-policy.JurisdictionPolicy",
-          "objectTypeApiName": "DisputeMediation",
+          "apiName": "legalAidMatters",
+          "cardinality": "MANY",
+          "displayName": "legalAidMatters",
+          "linkTypeRid": "ri.JurisdictionPolicy.jurisdiction-governs-legal-aid.LegalAidMatter",
+          "objectTypeApiName": "LegalAidMatter",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governedAttestations",
+          "apiName": "covenantAttestations",
           "cardinality": "MANY",
-          "displayName": "governedAttestations",
-          "linkTypeRid": "ri.JurisdictionPolicy.jurisdiction-policy-governs-attestation.CovenantAttestation",
+          "displayName": "covenantAttestations",
+          "linkTypeRid": "ri.JurisdictionPolicy.jurisdiction-policy-covers-covenant.CovenantAttestation",
           "objectTypeApiName": "CovenantAttestation",
           "status": "ACTIVE"
         }
@@ -1366,7 +1532,7 @@
         "aliases": [],
         "apiName": "JurisdictionPolicy",
         "datasources": [],
-        "description": "A policy record defining which jurisdictional authority governs a specific class of legal matters.",
+        "description": "Policy record defining jurisdictional boundaries and routing rules for legal procedures.",
         "displayName": "Jurisdiction Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1376,6 +1542,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveFlag",
+            "rid": "ri.JurisdictionPolicy.activeFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JurisdictionPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1394,18 +1584,6 @@
             },
             "displayName": "EffectiveFrom",
             "rid": "ri.JurisdictionPolicy.effectiveFrom",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "effectiveTo": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EffectiveTo",
-            "rid": "ri.JurisdictionPolicy.effectiveTo",
             "status": {
               "type": "active"
             },
@@ -1460,36 +1638,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "jurisdictionScope": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.JurisdictionPolicy.isActive",
+            "displayName": "JurisdictionScope",
+            "rid": "ri.JurisdictionPolicy.jurisdictionScope",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.JurisdictionPolicy.jurisdictionCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JurisdictionPolicy.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matterScope": {
+          "policyVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PolicyVersion",
+            "rid": "ri.JurisdictionPolicy.policyVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MatterScope",
-            "rid": "ri.JurisdictionPolicy.matterScope",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JurisdictionPolicy.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routingRule": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoutingRule",
+            "rid": "ri.JurisdictionPolicy.routingRule",
             "status": {
               "type": "active"
             },
@@ -1530,7 +1732,7 @@
     "LegalAidMatter": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1539,21 +1741,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceAttestation",
+          "apiName": "jurisdictionPolicies",
           "cardinality": "ONE",
-          "displayName": "sourceAttestation",
+          "displayName": "jurisdictionPolicies",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CovenantAttestation.covenant-attestation-for-adherent.LegalAidMatter",
-          "objectTypeApiName": "CovenantAttestation",
+          "linkTypeRid": "ri.JurisdictionPolicy.jurisdiction-governs-legal-aid.LegalAidMatter",
+          "objectTypeApiName": "JurisdictionPolicy",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceMatter",
+          "apiName": "stewardLaborAttestations",
           "cardinality": "ONE",
-          "displayName": "sourceMatter",
+          "displayName": "stewardLaborAttestations",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TaxReceipt.tax-receipt-for-legal-aid.LegalAidMatter",
-          "objectTypeApiName": "TaxReceipt",
+          "linkTypeRid": "ri.StewardLaborAttestation.steward-attests-for-legal-aid.LegalAidMatter",
+          "objectTypeApiName": "StewardLaborAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1561,7 +1763,7 @@
         "aliases": [],
         "apiName": "LegalAidMatter",
         "datasources": [],
-        "description": "A referral record for a legal aid matter routed through the substrate to a licensed human practitioner.",
+        "description": "Record of a legal aid matter referred through the Chigiri substrate for human actor review.",
         "displayName": "Legal Aid Matter",
         "icon": {
           "color": "#2D72D2",
@@ -1571,6 +1773,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LegalAidMatter.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ClosedFlag",
+            "rid": "ri.LegalAidMatter.closedFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1631,24 +1857,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isClosed": {
+          "matterType": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsClosed",
-            "rid": "ri.LegalAidMatter.isClosed",
+            "displayName": "MatterType",
+            "rid": "ri.LegalAidMatter.matterType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matterDescription": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MatterDescription",
-            "rid": "ri.LegalAidMatter.matterDescription",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LegalAidMatter.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1667,6 +1893,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "priorityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PriorityLevel",
+            "rid": "ri.LegalAidMatter.priorityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "referralRoute": {
             "dataType": {
               "type": "string"
@@ -1679,24 +1917,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "updatedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "UpdatedAt",
-            "rid": "ri.LegalAidMatter.updatedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LegalAidMatter.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "urgencyLevel": {
+          "updatedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "UrgencyLevel",
-            "rid": "ri.LegalAidMatter.urgencyLevel",
+            "displayName": "UpdatedAt",
+            "rid": "ri.LegalAidMatter.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1725,7 +1963,7 @@
     "StewardLaborAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1734,11 +1972,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedMediations",
+          "apiName": "legalAidMatters",
           "cardinality": "MANY",
-          "displayName": "supportedMediations",
-          "linkTypeRid": "ri.StewardLaborAttestation.steward-labor-supports-mediation.DisputeMediation",
-          "objectTypeApiName": "DisputeMediation",
+          "displayName": "legalAidMatters",
+          "linkTypeRid": "ri.StewardLaborAttestation.steward-attests-for-legal-aid.LegalAidMatter",
+          "objectTypeApiName": "LegalAidMatter",
           "status": "ACTIVE"
         }
       ],
@@ -1746,7 +1984,7 @@
         "aliases": [],
         "apiName": "StewardLaborAttestation",
         "datasources": [],
-        "description": "An attestation record documenting labor contribution by a steward to the corporation's governance activities.",
+        "description": "Attestation record verifying steward labor contributions and compliance within the organism.",
         "displayName": "Steward Labor Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1756,24 +1994,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activityCategory": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActivityCategory",
-            "rid": "ri.StewardLaborAttestation.activityCategory",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "attestedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "AttestedAt",
             "rid": "ri.StewardLaborAttestation.attestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StewardLaborAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compliantFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CompliantFlag",
+            "rid": "ri.StewardLaborAttestation.compliantFlag",
             "status": {
               "type": "active"
             },
@@ -1840,24 +2090,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "laborScope": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.StewardLaborAttestation.isVerified",
+            "displayName": "LaborScope",
+            "rid": "ri.StewardLaborAttestation.laborScope",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "laborHours": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "LaborHours",
-            "rid": "ri.StewardLaborAttestation.laborHours",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StewardLaborAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StewardLaborAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1899,6 +2161,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationDigest",
+            "rid": "ri.StewardLaborAttestation.verificationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.StewardLaborAttestation",
@@ -1910,7 +2184,7 @@
     "TaxReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1919,11 +2193,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "relatedReceipts",
+          "apiName": "disputeMediations",
           "cardinality": "MANY",
-          "displayName": "relatedReceipts",
-          "linkTypeRid": "ri.TaxReceipt.tax-receipt-for-legal-aid.LegalAidMatter",
-          "objectTypeApiName": "LegalAidMatter",
+          "displayName": "disputeMediations",
+          "linkTypeRid": "ri.TaxReceipt.tax-receipt-linked-to-dispute.DisputeMediation",
+          "objectTypeApiName": "DisputeMediation",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2205,7 @@
         "aliases": [],
         "apiName": "TaxReceipt",
         "datasources": [],
-        "description": "A receipt record for tax-related transactions within the religious corporation, used for compliance and reporting.",
+        "description": "Tax receipt record for financial transactions within the religious-corporation procedure substrate.",
         "displayName": "Tax Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -1941,12 +2215,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "amount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Amount",
-            "rid": "ri.TaxReceipt.amount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TaxReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2001,24 +2275,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "fiscalYear": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.TaxReceipt.governanceStatus",
+            "displayName": "FiscalYear",
+            "rid": "ri.TaxReceipt.fiscalYear",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReconciled": {
+          "governanceStatus": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsReconciled",
-            "rid": "ri.TaxReceipt.isReconciled",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.TaxReceipt.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -2037,24 +2311,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReceiptNumber",
-            "rid": "ri.TaxReceipt.receiptNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TaxReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "taxCategory": {
+          "receiptAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReceiptAmount",
+            "rid": "ri.TaxReceipt.receiptAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reconciledFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ReconciledFlag",
+            "rid": "ri.TaxReceipt.reconciledFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TaxCategory",
-            "rid": "ri.TaxReceipt.taxCategory",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TaxReceipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2389,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "chigiriReligiousCorpProcedureGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "chigiriReligiousCorpProcedureGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.chigiri-religious-corp-procedure-to-repository-anchor.CovenantAttestation",
+          "objectTypeApiName": "CovenantAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "chigiriReligiousCorpProcedureDomainItems",
+          "cardinality": "MANY",
+          "displayName": "chigiriReligiousCorpProcedureDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.chigiri-religious-corp-procedure-to-canonical-parent.CovenantAttestation",
+          "objectTypeApiName": "CovenantAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiChigiri",
-    "description": "Governed procedure substrate for a non-profit religious corporation, modelling covenant attestations, dispute mediation, jurisdiction policies, and legal aid matters within the Tamaki organism's legal",
+    "description": "Governed procedure substrate for non-profit religious-corporation legal attestation, dispute mediation, and jurisdictional policy management within the Tamaki organism.",
     "displayName": "Chigiri Legal Procedure Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-chigiri-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

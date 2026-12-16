@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyStewardLabor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activityCategory: {
-      displayName: 'ActivityCategory';
+    attestedAt: {
+      displayName: 'AttestedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    attestedAt: {
-      displayName: 'AttestedAt';
+    compliantFlag: {
+      displayName: 'CompliantFlag';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,17 +59,23 @@ export namespace verifyStewardLabor {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    laborHours: {
-      displayName: 'LaborHours';
+    laborScope: {
+      displayName: 'LaborScope';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stewardId: {
       displayName: 'StewardId';
@@ -83,15 +95,23 @@ export namespace verifyStewardLabor {
       nullable: false;
       type: 'string';
     };
+    verificationDigest: {
+      displayName: 'VerificationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Performs independent verification of a steward labor attestation and updates isVerified status.
+   * Verifies a steward labor attestation against the verification digest and compliance requirements.
    */
   export interface Params {
-    readonly activityCategory?: ActionParam.PrimitiveType<'string'> | null;
+    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compliantFlag?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,21 +123,25 @@ export namespace verifyStewardLabor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly laborScope: ActionParam.PrimitiveType<'string'>;
 
-    readonly laborHours: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly stewardId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verificationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Performs independent verification of a steward labor attestation and updates isVerified status.
+     * Verifies a steward labor attestation against the verification digest and compliance requirements.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyStewardLabor.Params,
@@ -132,30 +156,33 @@ export namespace verifyStewardLabor {
 }
 
 /**
- * Performs independent verification of a steward labor attestation and updates isVerified status.
+ * Verifies a steward labor attestation against the verification digest and compliance requirements.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [activityCategory]
- * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [compliantFlag]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"double">} laborHours
+ * @param {ActionParam.PrimitiveType<"string">} laborScope
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} stewardId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} verificationDigest
  */
 export interface verifyStewardLabor extends ActionDefinition<verifyStewardLabor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyStewardLabor';
-    description: 'Performs independent verification of a steward labor attestation and updates isVerified status.';
-    displayName: 'Verify Steward Labor Attestation';
+    description: 'Verifies a steward labor attestation against the verification digest and compliance requirements.';
+    displayName: 'Verify Steward Labor';
     modifiedEntities: {
       StewardLaborAttestation: {
         created: true;

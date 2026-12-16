@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DisputeMediation } from './DisputeMediation.js';
+import type { LegalAidMatter } from './LegalAidMatter.js';
 import type { CovenantAttestation } from './CovenantAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +18,40 @@ import type {
 
 export namespace JurisdictionPolicy {
   export type PropertyKeys =
+    | 'activeFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'effectiveFrom'
-    | 'effectiveTo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'jurisdictionCode'
-    | 'matterScope'
+    | 'jurisdictionScope'
+    | 'ontologyVerificationState'
+    | 'policyVersion'
+    | 'repositoryAnchorId'
+    | 'routingRule'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicablePolicy: $SingleLinkAccessor<DisputeMediation>;
-    readonly governedAttestations: CovenantAttestation.ObjectSet;
+    readonly covenantAttestations: CovenantAttestation.ObjectSet;
+    readonly legalAidMatters: LegalAidMatter.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveFlag'
+     */
+    readonly activeFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,12 +64,6 @@ export namespace JurisdictionPolicy {
      *   display name: 'EffectiveFrom'
      */
     readonly effectiveFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveTo'
-     */
-    readonly effectiveTo: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +91,33 @@ export namespace JurisdictionPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'JurisdictionScope'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly jurisdictionScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatterScope'
+     *   display name: 'PolicyVersion'
      */
-    readonly matterScope: $PropType['string'] | undefined;
+    readonly policyVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoutingRule'
+     */
+    readonly routingRule: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
     strictProps: JurisdictionPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JurisdictionPolicy';
-    description: 'A policy record defining which jurisdictional authority governs a specific class of legal matters.';
+    description: 'Policy record defining jurisdictional boundaries and routing rules for legal procedures.';
     displayName: 'Jurisdiction Policy';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,31 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicablePolicy: $ObjectMetadata.Link<DisputeMediation, false>;
-      governedAttestations: $ObjectMetadata.Link<CovenantAttestation, true>;
+      covenantAttestations: $ObjectMetadata.Link<CovenantAttestation, true>;
+      legalAidMatters: $ObjectMetadata.Link<LegalAidMatter, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveFlag'
+       */
+      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,12 +206,6 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
        *   display name: 'EffectiveFrom'
        */
       effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveTo'
-       */
-      effectiveTo: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +233,33 @@ export interface JurisdictionPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'JurisdictionScope'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      jurisdictionScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatterScope'
+       *   display name: 'PolicyVersion'
        */
-      matterScope: $PropertyDef<'string', 'nullable', 'single'>;
+      policyVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoutingRule'
+       */
+      routingRule: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

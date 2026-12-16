@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LegalAidMatter } from './LegalAidMatter.js';
+import type { DisputeMediation } from './DisputeMediation.js';
 import type { JurisdictionPolicy } from './JurisdictionPolicy.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,49 +20,58 @@ import type {
 
 export namespace CovenantAttestation {
   export type PropertyKeys =
-    | 'adherentId'
-    | 'attestationVersion'
-    | 'covenantClause'
+    | 'attestedAt'
+    | 'canonicalTargetId'
+    | 'covenantScope'
     | 'createdAt'
+    | 'didSubject'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'signedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicablePolicy: $SingleLinkAccessor<JurisdictionPolicy>;
-    readonly relatedMatters: LegalAidMatter.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly disputeMediations: DisputeMediation.ObjectSet;
+    readonly jurisdictionPolicies: $SingleLinkAccessor<JurisdictionPolicy>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdherentId'
+     *   display name: 'AttestedAt'
      */
-    readonly adherentId: $PropType['string'] | undefined;
+    readonly attestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestationVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationVersion: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CovenantClause'
+     *   display name: 'CovenantScope'
      */
-    readonly covenantClause: $PropType['string'] | undefined;
+    readonly covenantScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DidSubject'
+     */
+    readonly didSubject: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +99,15 @@ export namespace CovenantAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +150,7 @@ export interface CovenantAttestation extends $ObjectTypeDefinition {
     strictProps: CovenantAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CovenantAttestation';
-    description: 'A signed attestation record binding an adherent to the Charter Rider obligations under a specific covenant clause.';
+    description: 'On-chain attestation record binding a procedural act to the Chigiri covenant framework.';
     displayName: 'Covenant Attestation';
     icon: {
       type: 'blueprint';
@@ -148,14 +159,16 @@ export interface CovenantAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicablePolicy: $ObjectMetadata.Link<JurisdictionPolicy, false>;
-      relatedMatters: $ObjectMetadata.Link<LegalAidMatter, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      disputeMediations: $ObjectMetadata.Link<DisputeMediation, true>;
+      jurisdictionPolicies: $ObjectMetadata.Link<JurisdictionPolicy, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,27 +177,33 @@ export interface CovenantAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdherentId'
+       *   display name: 'AttestedAt'
        */
-      adherentId: $PropertyDef<'string', 'nullable', 'single'>;
+      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestationVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CovenantClause'
+       *   display name: 'CovenantScope'
        */
-      covenantClause: $PropertyDef<'string', 'nullable', 'single'>;
+      covenantScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DidSubject'
+       */
+      didSubject: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +231,15 @@ export interface CovenantAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'OntologyVerificationState'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

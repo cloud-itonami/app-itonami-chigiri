@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeLegalAidMatter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    closedFlag: {
+      displayName: 'ClosedFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,16 +53,16 @@ export namespace closeLegalAidMatter {
       nullable: false;
       type: 'string';
     };
-    isClosed: {
-      displayName: 'IsClosed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    matterDescription: {
-      displayName: 'MatterDescription';
+    matterType: {
+      displayName: 'MatterType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     openedAt: {
@@ -59,10 +71,22 @@ export namespace closeLegalAidMatter {
       nullable: true;
       type: 'timestamp';
     };
+    priorityLevel: {
+      displayName: 'PriorityLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     referralRoute: {
       displayName: 'ReferralRoute';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -70,12 +94,6 @@ export namespace closeLegalAidMatter {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    urgencyLevel: {
-      displayName: 'UrgencyLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -86,9 +104,13 @@ export namespace closeLegalAidMatter {
   };
 
   /**
-   * Marks a legal aid matter as closed after the referral has been fulfilled or withdrawn.
+   * Closes a legal aid matter after referral completion and updates the closed flag.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly closedFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,17 +121,19 @@ export namespace closeLegalAidMatter {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isClosed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly matterType: ActionParam.PrimitiveType<'string'>;
 
-    readonly matterDescription: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly priorityLevel: ActionParam.PrimitiveType<'integer'>;
+
     readonly referralRoute: ActionParam.PrimitiveType<'string'>;
 
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly urgencyLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +141,7 @@ export namespace closeLegalAidMatter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a legal aid matter as closed after the referral has been fulfilled or withdrawn.
+     * Closes a legal aid matter after referral completion and updates the closed flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeLegalAidMatter.Params,
@@ -132,29 +156,32 @@ export namespace closeLegalAidMatter {
 }
 
 /**
- * Marks a legal aid matter as closed after the referral has been fulfilled or withdrawn.
+ * Closes a legal aid matter after referral completion and updates the closed flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [closedFlag]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isClosed]
- * @param {ActionParam.PrimitiveType<"string">} matterDescription
+ * @param {ActionParam.PrimitiveType<"string">} matterType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} priorityLevel
  * @param {ActionParam.PrimitiveType<"string">} referralRoute
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} urgencyLevel
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface closeLegalAidMatter extends ActionDefinition<closeLegalAidMatter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeLegalAidMatter';
-    description: 'Marks a legal aid matter as closed after the referral has been fulfilled or withdrawn.';
+    description: 'Closes a legal aid matter after referral completion and updates the closed flag.';
     displayName: 'Close Legal Aid Matter';
     modifiedEntities: {
       LegalAidMatter: {

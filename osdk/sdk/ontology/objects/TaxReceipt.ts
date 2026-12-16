@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LegalAidMatter } from './LegalAidMatter.js';
+import type { DisputeMediation } from './DisputeMediation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,32 @@ import type {
 
 export namespace TaxReceipt {
   export type PropertyKeys =
-    | 'amount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fiscalYear'
     | 'governanceStatus'
-    | 'isReconciled'
     | 'issuedAt'
-    | 'receiptNumber'
-    | 'taxCategory'
+    | 'ontologyVerificationState'
+    | 'receiptAmount'
+    | 'reconciledFlag'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedReceipts: LegalAidMatter.ObjectSet;
+    readonly disputeMediations: DisputeMediation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +70,15 @@ export namespace TaxReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceStatus'
+     *   display name: 'FiscalYear'
      */
-    readonly governanceStatus: $PropType['string'] | undefined;
+    readonly fiscalYear: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsReconciled'
+     *   display name: 'GovernanceStatus'
      */
-    readonly isReconciled: $PropType['boolean'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace TaxReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly receiptNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaxCategory'
+     *   display name: 'ReceiptAmount'
      */
-    readonly taxCategory: $PropType['string'] | undefined;
+    readonly receiptAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReconciledFlag'
+     */
+    readonly reconciledFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface TaxReceipt extends $ObjectTypeDefinition {
     strictProps: TaxReceipt.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TaxReceipt';
-    description: 'A receipt record for tax-related transactions within the religious corporation, used for compliance and reporting.';
+    description: 'Tax receipt record for financial transactions within the religious-corporation procedure substrate.';
     displayName: 'Tax Receipt';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface TaxReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedReceipts: $ObjectMetadata.Link<LegalAidMatter, true>;
+      disputeMediations: $ObjectMetadata.Link<DisputeMediation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface TaxReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'CanonicalTargetId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +205,15 @@ export interface TaxReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceStatus'
+       *   display name: 'FiscalYear'
        */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      fiscalYear: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsReconciled'
+       *   display name: 'GovernanceStatus'
        */
-      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface TaxReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      receiptNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaxCategory'
+       *   display name: 'ReceiptAmount'
        */
-      taxCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReconciledFlag'
+       */
+      reconciledFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
