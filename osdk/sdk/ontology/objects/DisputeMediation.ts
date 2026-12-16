@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionPolicy } from './JurisdictionPolicy.js';
-import type { StewardLaborAttestation } from './StewardLaborAttestation.js';
+import type { CovenantAttestation } from './CovenantAttestation.js';
+import type { TaxReceipt } from './TaxReceipt.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,40 @@ import type {
 
 export namespace DisputeMediation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'councilLevel'
     | 'createdAt'
-    | 'disputeType'
+    | 'disputeOrigin'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mediatorId'
+    | 'mediationStatus'
+    | 'ontologyVerificationState'
     | 'openedAt'
-    | 'resolutionScore'
-    | 'resolvedAt'
+    | 'repositoryAnchorId'
+    | 'resolutionRequired'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contributingAttestation: $SingleLinkAccessor<StewardLaborAttestation>;
-    readonly governedMediations: JurisdictionPolicy.ObjectSet;
+    readonly covenantAttestations: $SingleLinkAccessor<CovenantAttestation>;
+    readonly taxReceipts: $SingleLinkAccessor<TaxReceipt>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CouncilLevel'
+     */
+    readonly councilLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +61,9 @@ export namespace DisputeMediation {
     /**
      *   property status: active
      *
-     *   display name: 'DisputeType'
+     *   display name: 'DisputeOrigin'
      */
-    readonly disputeType: $PropType['string'] | undefined;
+    readonly disputeOrigin: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +91,15 @@ export namespace DisputeMediation {
     /**
      *   property status: active
      *
-     *   display name: 'MediatorId'
+     *   display name: 'MediationStatus'
      */
-    readonly mediatorId: $PropType['string'] | undefined;
+    readonly mediationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +109,15 @@ export namespace DisputeMediation {
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolutionScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'ResolutionRequired'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly resolutionRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +160,8 @@ export interface DisputeMediation extends $ObjectTypeDefinition {
     strictProps: DisputeMediation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DisputeMediation';
-    description: 'A cooperative mediation record for resolving internal disputes between adherents or between adherent and the corporation.';
-    displayName: 'Dispute Mediation Record';
+    description: 'Procedural record tracking a dispute mediation case through Council gates.';
+    displayName: 'Dispute Mediation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +169,31 @@ export interface DisputeMediation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributingAttestation: $ObjectMetadata.Link<StewardLaborAttestation, false>;
-      governedMediations: $ObjectMetadata.Link<JurisdictionPolicy, true>;
+      covenantAttestations: $ObjectMetadata.Link<CovenantAttestation, false>;
+      taxReceipts: $ObjectMetadata.Link<TaxReceipt, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CouncilLevel'
+       */
+      councilLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +203,9 @@ export interface DisputeMediation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisputeType'
+       *   display name: 'DisputeOrigin'
        */
-      disputeType: $PropertyDef<'string', 'nullable', 'single'>;
+      disputeOrigin: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +233,15 @@ export interface DisputeMediation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MediatorId'
+       *   display name: 'MediationStatus'
        */
-      mediatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mediationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +251,15 @@ export interface DisputeMediation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolutionScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'ResolutionRequired'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      resolutionRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

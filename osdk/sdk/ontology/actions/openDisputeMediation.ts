@@ -11,14 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openDisputeMediation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    councilLevel: {
+      displayName: 'CouncilLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    disputeType: {
-      displayName: 'DisputeType';
+    disputeOrigin: {
+      displayName: 'DisputeOrigin';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,8 +59,14 @@ export namespace openDisputeMediation {
       nullable: false;
       type: 'string';
     };
-    mediatorId: {
-      displayName: 'MediatorId';
+    mediationStatus: {
+      displayName: 'MediationStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -56,20 +74,20 @@ export namespace openDisputeMediation {
     openedAt: {
       displayName: 'OpenedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    resolutionScore: {
-      displayName: 'ResolutionScore';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    resolvedAt: {
-      displayName: 'ResolvedAt';
+    resolutionRequired: {
+      displayName: 'ResolutionRequired';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,16 @@ export namespace openDisputeMediation {
   };
 
   /**
-   * Creates a new dispute mediation record, assigns a mediator, and sets openedAt to the current timestamp.
+   * Opens a new dispute mediation case and assigns the required Council voting level.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly councilLevel: ActionParam.PrimitiveType<'integer'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly disputeType: ActionParam.PrimitiveType<'string'>;
+    readonly disputeOrigin: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +123,15 @@ export namespace openDisputeMediation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mediatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mediationStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly openedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resolutionScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly resolvedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolutionRequired?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace openDisputeMediation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new dispute mediation record, assigns a mediator, and sets openedAt to the current timestamp.
+     * Opens a new dispute mediation case and assigns the required Council voting level.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openDisputeMediation.Params,
@@ -132,29 +156,32 @@ export namespace openDisputeMediation {
 }
 
 /**
- * Creates a new dispute mediation record, assigns a mediator, and sets openedAt to the current timestamp.
+ * Opens a new dispute mediation case and assigns the required Council voting level.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} councilLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} disputeType
+ * @param {ActionParam.PrimitiveType<"string">} disputeOrigin
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [mediatorId]
- * @param {ActionParam.PrimitiveType<"timestamp">} openedAt
- * @param {ActionParam.PrimitiveType<"double">} [resolutionScore]
- * @param {ActionParam.PrimitiveType<"timestamp">} resolvedAt
+ * @param {ActionParam.PrimitiveType<"string">} mediationStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [resolutionRequired]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openDisputeMediation extends ActionDefinition<openDisputeMediation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openDisputeMediation';
-    description: 'Creates a new dispute mediation record, assigns a mediator, and sets openedAt to the current timestamp.';
+    description: 'Opens a new dispute mediation case and assigns the required Council voting level.';
     displayName: 'Open Dispute Mediation';
     modifiedEntities: {
       DisputeMediation: {

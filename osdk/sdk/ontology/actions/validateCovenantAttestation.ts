@@ -11,20 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateCovenantAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adherentId: {
-      displayName: 'AdherentId';
+    attestedAt: {
+      displayName: 'AttestedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    attestationVersion: {
-      displayName: 'AttestationVersion';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    covenantClause: {
-      displayName: 'CovenantClause';
+    covenantScope: {
+      displayName: 'CovenantScope';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -34,6 +34,12 @@ export namespace validateCovenantAttestation {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    didSubject: {
+      displayName: 'DidSubject';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,17 +65,17 @@ export namespace validateCovenantAttestation {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    signedAt: {
-      displayName: 'SignedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +92,18 @@ export namespace validateCovenantAttestation {
   };
 
   /**
-   * Runs validation gates on a covenant attestation to confirm it satisfies Charter Rider §2 requirements and sets isValid accordingly.
+   * Validates a covenant attestation record against the validation digest and egress policy constraints.
    */
   export interface Params {
-    readonly adherentId: ActionParam.PrimitiveType<'string'>;
+    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly attestationVersion?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly covenantClause: ActionParam.PrimitiveType<'string'>;
+    readonly covenantScope: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly didSubject: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +113,9 @@ export namespace validateCovenantAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace validateCovenantAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs validation gates on a covenant attestation to confirm it satisfies Charter Rider §2 requirements and sets isValid accordingly.
+     * Validates a covenant attestation record against the validation digest and egress policy constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateCovenantAttestation.Params,
@@ -132,29 +140,30 @@ export namespace validateCovenantAttestation {
 }
 
 /**
- * Runs validation gates on a covenant attestation to confirm it satisfies Charter Rider §2 requirements and sets isValid accordingly.
+ * Validates a covenant attestation record against the validation digest and egress policy constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} adherentId
- * @param {ActionParam.PrimitiveType<"integer">} [attestationVersion]
- * @param {ActionParam.PrimitiveType<"string">} covenantClause
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} covenantScope
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} didSubject
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"timestamp">} signedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateCovenantAttestation extends ActionDefinition<validateCovenantAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateCovenantAttestation';
-    description: 'Runs validation gates on a covenant attestation to confirm it satisfies Charter Rider §2 requirements and sets isValid accordingly.';
+    description: 'Validates a covenant attestation record against the validation digest and egress policy constraints.';
     displayName: 'Validate Covenant Attestation';
     modifiedEntities: {
       CovenantAttestation: {

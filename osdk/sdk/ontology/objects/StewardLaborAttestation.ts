@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DisputeMediation } from './DisputeMediation.js';
+import type { LegalAidMatter } from './LegalAidMatter.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,45 @@ import type {
 
 export namespace StewardLaborAttestation {
   export type PropertyKeys =
-    | 'activityCategory'
     | 'attestedAt'
+    | 'canonicalTargetId'
+    | 'compliantFlag'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'laborHours'
+    | 'laborScope'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stewardId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationDigest';
 
   export interface Links {
-    readonly supportedMediations: DisputeMediation.ObjectSet;
+    readonly legalAidMatters: LegalAidMatter.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityCategory'
-     */
-    readonly activityCategory: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AttestedAt'
      */
     readonly attestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompliantFlag'
+     */
+    readonly compliantFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +89,21 @@ export namespace StewardLaborAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'LaborScope'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly laborScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LaborHours'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly laborHours: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +122,12 @@ export namespace StewardLaborAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationDigest'
+     */
+    readonly verificationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface StewardLaborAttestation extends $ObjectTypeDefinition {
     strictProps: StewardLaborAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StewardLaborAttestation';
-    description: "An attestation record documenting labor contribution by a steward to the corporation's governance activities.";
+    description: 'Attestation record verifying steward labor contributions and compliance within the organism.';
     displayName: 'Steward Labor Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface StewardLaborAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedMediations: $ObjectMetadata.Link<DisputeMediation, true>;
+      legalAidMatters: $ObjectMetadata.Link<LegalAidMatter, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,21 @@ export interface StewardLaborAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityCategory'
-       */
-      activityCategory: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AttestedAt'
        */
       attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompliantFlag'
+       */
+      compliantFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +230,21 @@ export interface StewardLaborAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'LaborScope'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      laborScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LaborHours'
+       *   display name: 'OntologyVerificationState'
        */
-      laborHours: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +263,12 @@ export interface StewardLaborAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationDigest'
+       */
+      verificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.StewardLaborAttestation';
     status: 'ACTIVE';

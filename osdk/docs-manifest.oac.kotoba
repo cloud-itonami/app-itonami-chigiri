@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-chigiri
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.chigirireligiouscorpprocedure.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-chigiri")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 10604)
+    (:md/sha256 "690ed71b853dfea1e3fd063ec085374e234f274e0cf120f42fc481de09f8dc03"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "COVERAGE.md")
+    (:md/role :doc)
+    (:md/bytes 1889)
+    (:md/sha256 "1c4c10a1ed4e008e0a6c8cc135563c487f4991dafaf3939a234f34456f4de72a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 22458)
+    (:md/sha256 "68c2af6a6b6e878beb7ee995b7dd028ec11201a7264fa0e118e320569b64c545"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7793)
+    (:md/sha256 "762f2fe4d9de1ce3ee298cf41ceca14ed744ad76ffe9cd2f03cd792c8c88fc12"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "lex/README.md")
+    (:md/role :readme)
+    (:md/bytes 2504)
+    (:md/sha256 "251a4eecfc740941aafd4805e38d6d79492a6b95f6da2374d43e7643958fa820"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 12394)
+    (:md/sha256 "0da1e27e4b52ccfa688ec35d4186de7406f3e3dc2d1616331b7b65e30de54786"))
+
+)

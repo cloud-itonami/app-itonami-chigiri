@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reconcileTaxReceipt {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amount: {
-      displayName: 'Amount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,32 +41,44 @@ export namespace reconcileTaxReceipt {
       nullable: false;
       type: 'string';
     };
+    fiscalYear: {
+      displayName: 'FiscalYear';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isReconciled: {
-      displayName: 'IsReconciled';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     issuedAt: {
       displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    receiptNumber: {
-      displayName: 'ReceiptNumber';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    taxCategory: {
-      displayName: 'TaxCategory';
+    receiptAmount: {
+      displayName: 'ReceiptAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    reconciledFlag: {
+      displayName: 'ReconciledFlag';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +98,10 @@ export namespace reconcileTaxReceipt {
   };
 
   /**
-   * Reconciles a tax receipt against the corporation ledger and updates isReconciled status.
+   * Reconciles a tax receipt against fiscal records and updates the reconciled flag.
    */
   export interface Params {
-    readonly amount: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +111,19 @@ export namespace reconcileTaxReceipt {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fiscalYear: ActionParam.PrimitiveType<'integer'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReconciled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly receiptNumber: ActionParam.PrimitiveType<'string'>;
+    readonly receiptAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly taxCategory?: ActionParam.PrimitiveType<'string'> | null;
+    readonly reconciledFlag: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace reconcileTaxReceipt {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reconciles a tax receipt against the corporation ledger and updates isReconciled status.
+     * Reconciles a tax receipt against fiscal records and updates the reconciled flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reconcileTaxReceipt.Params,
@@ -132,29 +148,31 @@ export namespace reconcileTaxReceipt {
 }
 
 /**
- * Reconciles a tax receipt against the corporation ledger and updates isReconciled status.
+ * Reconciles a tax receipt against fiscal records and updates the reconciled flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} amount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} fiscalYear
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReconciled]
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
- * @param {ActionParam.PrimitiveType<"string">} receiptNumber
- * @param {ActionParam.PrimitiveType<"string">} [taxCategory]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} receiptAmount
+ * @param {ActionParam.PrimitiveType<"boolean">} reconciledFlag
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reconcileTaxReceipt extends ActionDefinition<reconcileTaxReceipt.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reconcileTaxReceipt';
-    description: 'Reconciles a tax receipt against the corporation ledger and updates isReconciled status.';
+    description: 'Reconciles a tax receipt against fiscal records and updates the reconciled flag.';
     displayName: 'Reconcile Tax Receipt';
     modifiedEntities: {
       TaxReceipt: {

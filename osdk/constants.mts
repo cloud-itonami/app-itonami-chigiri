@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.chigirireligiouscorpprocedure" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiChigiri" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Chigiri Legal Procedure Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed procedure substrate for a non-profit religious corporation, modelling covenant attestations, dispute mediation, jurisdiction policies, and legal aid matters within the Tamaki organism's legal" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Governed procedure substrate for non-profit religious-corporation legal attestation, dispute mediation, and jurisdictional policy management within the Tamaki organism." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "chigiriReligiousCorpProcedureToRepositoryAnchor",
+    "fromObject": "CovenantAttestation",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "chigiriReligiousCorpProcedureToCanonicalParent",
+    "fromObject": "CovenantAttestation",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 6 as const;
 export const SDK_PACKAGE_NAME = "@itonami/chigiri-religious-corp-procedure-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -33,16 +55,16 @@ export const ACTION_BINDINGS = {
     "objectType": "DisputeMediation",
     "primaryKey": "entityId"
   },
-  "close-legal-aid-matter": {
-    "objectType": "LegalAidMatter",
+  "reconcile-tax-receipt": {
+    "objectType": "TaxReceipt",
     "primaryKey": "entityId"
   },
   "verify-steward-labor": {
     "objectType": "StewardLaborAttestation",
     "primaryKey": "entityId"
   },
-  "reconcile-tax-receipt": {
-    "objectType": "TaxReceipt",
+  "close-legal-aid-matter": {
+    "objectType": "LegalAidMatter",
     "primaryKey": "entityId"
   }
 } as const;
